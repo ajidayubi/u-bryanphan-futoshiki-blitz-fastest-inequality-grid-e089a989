@@ -255,9 +255,10 @@ def run(data):
             pos += 4
             pairs.append((r1 * n + c1, r2 * n + c2))
         d = solve(n, givens, pairs)
+        digits = " 12345678"  # singleton bit v-1 has bit_length v
         for r in range(n):
             base = r * n
-            out.append(" ".join(str(d[base + c].bit_length())
+            out.append(" ".join(digits[d[base + c].bit_length()]
                                  for c in range(n)))
     return ("\n".join(out) + "\n").encode()
 
